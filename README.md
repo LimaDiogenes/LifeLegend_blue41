@@ -9,7 +9,7 @@ Deutsch (Settings › Appearance).
 
 | Site | What it is |
 |---|---|
-| **La Transversale** | the football daily: your match and career, the big leagues and European cups, the player of the month and of the year, and in every edition an editorial on one league |
+| **The football daily** | its name follows your language (The Touchline in English): your match and career, the big leagues and European cups, the player of the month and of the year, and in every edition an editorial on one league |
 | **Fan blog** | your club's blog and its supporters' wall (its name changes with the club) |
 | **Kop** | the social network: fans, rivals, journalists, official club and competition accounts, real players; post, reply and quote |
 | **Mails** | your inbox (agent, coach, press, family, brands), your career file (contract, transfers, objectives, relationship with the club) and Influence (convince your coach or your club) |
@@ -102,7 +102,7 @@ rewritten from scratch for football.
 ## Português (BR)
 
 O LifeLegend lê o save do seu Rumo ao Estrelato e cria um mundo que reage a cada partida: um jornal de futebol
-(La Transversale), o blog da torcida do seu clube, uma rede social (Kop), sua caixa de e-mails com agente, técnico e
+(o nome muda com o idioma), o blog da torcida do seu clube, uma rede social (Kop), sua caixa de e-mails com agente, técnico e
 imprensa, o grupo do vestiário, estatísticas de todo o jogo (Scoreline) e a enciclopédia da sua carreira (Panthéon). Os
 fatos vêm do save; o texto vem da IA, com a sua própria chave.
 
@@ -119,7 +119,7 @@ LifeLegend só **lê** o save.
 ## Español
 
 LifeLegend lee la partida de tu Ser una Leyenda y crea un mundo que reacciona a cada partido: un diario de fútbol
-(La Transversale), el blog de la afición de tu club, una red social (Kop), tu correo con agente, entrenador y prensa, el
+(su nombre cambia con el idioma), el blog de la afición de tu club, una red social (Kop), tu correo con agente, entrenador y prensa, el
 grupo del vestuario, estadísticas de todo el juego (Scoreline) y la enciclopedia de tu carrera (Panthéon). Los hechos
 salen de la partida; el texto lo escribe la IA, con tu propia clave.
 
