@@ -33,10 +33,9 @@ the studio and `LifeLegend`. Start `LifeLegend.exe`, the **LifeLegend** shortcut
 Become a Legend › LifeLegend page. The **Launch FL27** button at the top starts your game. Full guide:
 [docs/README.txt](docs/README.txt); what changed: [CHANGELOG.md](CHANGELOG.md).
 
-You need: Windows 10 or 11 (64-bit), Football Life 2026 / 2027 or PES 2021 with a Become a Legend career, the game's save
-key (a 64-byte file LifeLegend doesn't include; for FL27 see "Download FL27 Encryption Key" on
-[this PES Smoke Patch page](https://www.pessmokepatch.com/p/customizations-and-mods.html)) and an AI key (free at Google
-AI Studio or Groq).
+You need: Windows 10 or 11 (64-bit), Football Life 2026 / 2027 or PES 2021 with a Become a Legend career, and an AI key
+(free at Google AI Studio or Groq). No save key to download: the Football Life 2027 key is built in, published by
+SmokePatch for editing tools ([PES Smoke Patch](https://www.pessmokepatch.com/p/customizations-and-mods.html)); thanks to them.
 
 By default LifeLegend only **reads** your save. Two options (Settings › Save) let it write, with the game closed and a
 backup each time: Influence effects (a formation agreed with your coach, verified in Football Life 2027; a transfer,
@@ -111,7 +110,7 @@ fatos vêm do save; o texto vem da IA, com a sua própria chave.
 [site](https://limadiogenes.github.io/blue41_PES2021_MOD_STUDIO/pt/)). Descompacte e abra `LifeLegend.exe`, o atalho
 **LifeLegend** ao lado do exe do estúdio, ou a página Rumo ao Estrelato › LifeLegend do estúdio. O botão **Iniciar FL27**
 no topo abre o jogo. Precisa de Windows 10 ou 11 (64 bits), Football Life 2026 / 2027 ou PES 2021 com uma carreira no
-Rumo ao Estrelato, a chave de save do jogo e uma chave de IA (grátis no Google AI Studio ou no Groq). Por padrão o
+Rumo ao Estrelato, e uma chave de IA (grátis no Google AI Studio ou no Groq); a chave de save do FL27 já vem embutida. Por padrão o
 LifeLegend só **lê** o save.
 
 > O LifeLegend é ficção: jogadores, técnicos e clubes reais vêm do seu jogo, mas tudo o que eles dizem aqui é escrito
@@ -128,7 +127,7 @@ salen de la partida; el texto lo escribe la IA, con tu propia clave.
 [web](https://limadiogenes.github.io/blue41_PES2021_MOD_STUDIO/es/)). Descomprime y abre `LifeLegend.exe`, el acceso
 directo **LifeLegend** junto al exe del estudio, o la página Ser una Leyenda › LifeLegend del estudio. El botón
 **Iniciar FL27** de arriba abre el juego. Necesitas Windows 10 u 11 (64 bits), Football Life 2026 / 2027 o PES 2021 con
-una carrera en Ser una Leyenda, la clave de partida del juego y una clave de IA (gratis en Google AI Studio o Groq). Por
+una carrera en Ser una Leyenda, y una clave de IA (gratis en Google AI Studio o Groq); la clave de partida de FL27 ya viene incluida. Por
 defecto LifeLegend solo **lee** la partida.
 
 > LifeLegend es ficción: los jugadores, entrenadores y clubes reales vienen de tu juego, pero todo lo que dicen aquí lo

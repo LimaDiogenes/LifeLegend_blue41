@@ -1,5 +1,5 @@
-LifeLegend 1.1.0 — how to use
-====================================
+LifeLegend 2.0 — how to use
+==================================
 
 LifeLegend reads your SP Football Life 2027 Become a Legend save and builds a world that reacts to every match: a national
 daily (La Transversale), your club's fan blog, a social network (Kop), a mailbox (Mails: your agent, coach, press,
@@ -25,10 +25,8 @@ WHAT YOU NEED
 - Windows 10 or 11, 64-bit.
 - SP Football Life 2027 with a Become a Legend career.
   eFootball PES 2021 SEASON UPDATE is still supported, but Football Life 2027 is the version LifeLegend follows.
-- The Football Life 2027 save key: a 64-byte file that LifeLegend does not provide. Download it from the PES Smoke Patch
-  website, section "Edit File Encryption", link "Download FL27 Encryption Key":
-  https://www.pessmokepatch.com/p/customizations-and-mods.html
-  Without it your save stays locked. PES 2021 does not need one.
+- No save key to download: the Football Life 2027 key is built in (published by SmokePatch, thanks to them), and
+  PES 2021 / Football Life 2026 saves open without one.
 - An AI key. Free: Google AI Studio (https://aistudio.google.com) or Groq (https://console.groq.com).
   Paid: Anthropic (Claude), OpenAI, OpenRouter, or any OpenAI-compatible service.
 - An Internet connection while syncing.
@@ -103,7 +101,8 @@ IF SOMETHING GOES WRONG
 - Daily quota used up: a free Google key has a daily request limit, renewed at midnight Pacific time. Until then, you
   can use a Groq key, which is free too.
 - No save found: Settings › Your save › "Choose another file…".
-- "Locked save": the Football Life 2027 save key is missing (see WHAT YOU NEED).
+- "Locked save": the save comes from a game whose key LifeLegend doesn't know (another patch): add that game's save
+  key (a 64-byte file) with the button that appears.
 - Player names missing: Settings › Player names › "Choose the game folder…" (Football Life's, or PES 2021's).
 - A problem: Settings › About › "Prepare the report". LifeLegend saves a text file (version, useful settings,
   latest error messages), without your AI key, your email address or your texts. Read it, then send it with your

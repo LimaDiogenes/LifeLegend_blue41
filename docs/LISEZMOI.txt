@@ -1,5 +1,5 @@
-LifeLegend 1.1.0 — mode d'emploi
-=======================================
+LifeLegend 2.0 — mode d'emploi
+=====================================
 
 LifeLegend lit ta sauvegarde Become a Legend de SP Football Life 2027 et en tire un monde qui réagit à chaque match :
 un quotidien national (La Transversale), le blog des supporters de ton club, un réseau social (Kop), une boîte mail
@@ -26,10 +26,8 @@ CE QU'IL TE FAUT
 - Windows 10 ou 11, 64 bits.
 - SP Football Life 2027, avec une carrière Become a Legend (« Vers une Légende »).
   eFootball PES 2021 SEASON UPDATE reste pris en charge, mais c'est sur Football Life 2027 que LifeLegend est suivi.
-- La clé de sauvegarde de Football Life 2027 : un fichier de 64 octets, que LifeLegend ne fournit pas. Télécharge-la
-  sur le site de PES Smoke Patch, rubrique « Edit File Encryption », lien « Download FL27 Encryption Key » :
-  https://www.pessmokepatch.com/p/customizations-and-mods.html
-  Sans elle, ta sauvegarde reste verrouillée. PES 2021 n'en a pas besoin.
+- Aucune clé de sauvegarde à télécharger : celle de Football Life 2027 est intégrée (publiée par SmokePatch, merci à
+  eux), et les sauvegardes de PES 2021 / Football Life 2026 s'ouvrent sans clé.
 - Une clé d'IA. Gratuites : Google AI Studio (https://aistudio.google.com) ou Groq (https://console.groq.com).
   Payantes : Anthropic (Claude), OpenAI, OpenRouter, ou tout service compatible OpenAI.
 - Une connexion Internet pendant les synchros.
@@ -105,7 +103,8 @@ SI QUELQUE CHOSE NE VA PAS
 - Quota du jour épuisé : une clé Google gratuite a une limite de requêtes par jour, renouvelée vers 9 h (heure de Paris).
   En attendant, tu peux prendre une clé Groq, gratuite elle aussi.
 - Aucune sauvegarde trouvée : dans Réglages › Ta sauvegarde, « Choisir un autre fichier… ».
-- « Sauvegarde verrouillée » : il manque la clé de sauvegarde de Football Life 2027 (voir CE QU'IL TE FAUT).
+- « Sauvegarde verrouillée » : la sauvegarde vient d'un jeu dont LifeLegend ne connaît pas la clé (un autre patch) :
+  ajoute la clé de sauvegarde de ce jeu (un fichier de 64 octets) avec le bouton qui apparaît.
 - Noms des joueurs absents : Réglages › Noms des joueurs › « Choisir le dossier du jeu… » (celui de Football Life,
   ou de PES 2021).
 - Un problème : Réglages › À propos › « Préparer le rapport ». LifeLegend enregistre un fichier texte (version,
