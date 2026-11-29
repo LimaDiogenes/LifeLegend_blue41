@@ -1,0 +1,32 @@
+# Dépendances et dossiers construits
+node_modules/
+dist/
+
+# Copies de carrières pour les tests (données personnelles : sauvegardes, états)
+tests/fixtures/
+
+# Journaux et fichiers temporaires
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Save files, encryption keys, secrets, and binaries (never commit)
+BL0000000*
+REPLAY0*
+TEMBLEM*
+FL_key.bin
+*.bin
+data/keys/
+.env
+.env.*
+*.exe
+*.dll
+*.pak
+*.legendlife-tmp
+
+# Local AI handoff notes & internal memory (never commit)
+CLAUDE_HANDOFF.md
+*_HANDOFF.md
+docs/*_HANDOFF.md
+memory/
