@@ -146,8 +146,8 @@ function careerFacts(state) {
       save_career_records: {
         clubs: rec.clubs.map((c) => ({ club: c.name || 'Unknown club', apps: c.apps, goals: c.goals, assists: c.assists, avg_rating: c.avgRating })),
         international: rec.international ? { team: rec.international.name || state?.snapshot?.nationalTeam?.name || state?.snapshot?.player?.nationality || null, apps: rec.international.apps, goals: rec.international.goals, assists: rec.international.assists, avg_rating: rec.international.avgRating } : null,
-        club_totals: rec.clubTotals,
-        combined_totals: rec.combinedTotals,
+        clubs_only_totals: rec.clubTotals,   // NOT his career total (no national team)
+        career_totals_clubs_and_country: rec.combinedTotals,
       },
     } : {}),
   };

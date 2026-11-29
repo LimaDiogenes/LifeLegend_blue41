@@ -21,7 +21,7 @@ function snapshot(over = {}) {
     gameDate: '2028-11-29',
     club: { name: club, coach: 'A. Coach' },
     league: { name: 'Premier League' },
-    player: { name: 'Tomas', careerRecords: { clubs: [{ name: 'Sunderland', goals: 120, apps: 180, assists: 30 }, { name: club, goals: 180, apps: 120, assists: 40 }], national: { name: 'Brazil', goals: 9, apps: 20 } } },
+    player: { name: 'Tomas', careerRecords: { clubs: [{ name: 'Sunderland', goals: 111, apps: 180, assists: 30 }, { name: club, goals: 180, apps: 120, assists: 40 }], international: { name: 'Brazil', goals: 9, apps: 20, assists: 0 } } },
     stats: { total: { apps: 15, goals: 20, assists: 5 } },
     fixtures, last: fixtures[2], next: fixtures[3],
     table: [{ pos: 1, team: club, pts: 40, mine: true }, { pos: 2, team: 'Arsenal', pts: 36 }, { pos: 3, team: 'Bournemouth', pts: 30 }],
@@ -40,6 +40,9 @@ test('conférence : un triplé qui fait passer les 300 buts et un ancien club pa
   const ctx = topicContext({ state: {}, snapshot: snapshot() });
   assert.strictEqual(ctx.career.goals, 300);
   assert.strictEqual(ctx.career.goal.reached, 300);
+  // 2026-11-29: the career tally counts the national team too (291 for clubs + 9 for his country), as the Panthéon does
+  assert.strictEqual(ctx.career.goalsText, '300 (291 for his clubs, 9 for his country)');
+  assert.strictEqual(ctx.nt.goals, 9);
   assert.strictEqual(ctx.lastWasFormer, 'Sunderland');
   const picks = pickTopics(PRESS_TOPICS, ctx, { count: 6, seed: 1 });
   const ids = picks.map((t) => t.id);

@@ -69,7 +69,7 @@ describe('Full career records, club aliases, life events, and key memory', () =>
     assert.equal(resolved.clubs[0].name, 'Santos FC');
     const facts = careerFacts(state);
     assert.equal(facts.save_career_records.clubs[0].club, 'Santos FC');
-    assert.equal(facts.save_career_records.combined_totals.goals, 121);
+    assert.equal(facts.save_career_records.career_totals_clubs_and_country.goals, 121);
     assert.equal(facts.totals.apps, 62);
     assert.equal(facts.totals.goals, 121);
     assert.equal(facts.totals_cover_whole_career, true);

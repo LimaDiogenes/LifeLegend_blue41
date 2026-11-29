@@ -56,11 +56,16 @@ function topicContext({ state = {}, snapshot: s = {} } = {}) {
   const lastRes = result(last, club);
 
   // carrière (tous ses clubs, d'après la sauvegarde) et saison
+  // Totaux de carrière = clubs + sélection, comme le Panthéon (2026-11-29 : seuls les buts en club étaient comptés, et
+  // la sélection était cherchée sous « national » alors que blReader la range sous « international »).
   const recs = s.player?.careerRecords || null;
-  const careerGoals = recs?.clubs ? sum(recs.clubs, 'goals') : null;
-  const careerApps = recs?.clubs ? sum(recs.clubs, 'apps') : null;
-  const careerAssists = recs?.clubs ? sum(recs.clubs, 'assists') : null;
-  const nt = recs?.national || null;
+  const nt = recs?.international || recs?.national || null;
+  const clubGoals = recs?.clubs ? sum(recs.clubs, 'goals') : null;
+  const clubApps = recs?.clubs ? sum(recs.clubs, 'apps') : null;
+  const total = (key, clubPart) => recs?.combinedTotals?.[key] ?? (clubPart == null ? null : clubPart + (nt?.[key] || 0));
+  const careerGoals = total('goals', clubGoals);
+  const careerApps = total('apps', clubApps);
+  const careerAssists = total('assists', recs?.clubs ? sum(recs.clubs, 'assists') : null);
   const season = s.stats?.total || {};
   const gained = lastMe?.goals || 0;
 
@@ -113,7 +118,11 @@ function topicContext({ state = {}, snapshot: s = {} } = {}) {
     lastMatch: last ? `${last.home} ${last.score?.[0] ?? ''}-${last.score?.[1] ?? ''} ${last.away}` : 'the last match',
     motm: Boolean(last?.motm && plain(last.motm.name || last.motm) === plain(me)),
     career: {
-      goals: careerGoals, apps: careerApps, assists: careerAssists,
+      goals: careerGoals, apps: careerApps, assists: careerAssists, clubGoals, clubApps,
+      ntGoals: nt?.goals || 0, ntApps: nt?.apps || 0,
+      // « 312 (270 for his clubs, 42 for his country) » : the AI gets the full tally and where it comes from
+      goalsText: nt?.goals ? `${careerGoals} (${clubGoals} for his clubs, ${nt.goals} for his country)` : `${careerGoals}`,
+      appsText: nt?.apps ? `${careerApps} (${clubApps} for his clubs, ${nt.apps} for his country)` : `${careerApps}`,
       goal: markInfo(careerGoals, gained, GOAL_MARKS, 3),
       app: markInfo(careerApps, lastMe ? 1 : 0, APP_MARKS, 2),
       assist: markInfo(careerAssists, lastMe?.assists || 0, ASSIST_MARKS, 2),
@@ -165,9 +174,9 @@ const PRESS_TOPICS = [
   T('derby_after', 'match', 5, (c) => c.lastDerby, (c) => `${c.lastMatch} was ${c.lastDerby}: ask what the derby means in the city and to him personally.`),
   T('teammate_link', 'match', 2, (c) => c.last, (c) => `Ask about his understanding on the pitch with a named team-mate from CONFERENCE.match (scorer, assister or partner), and what makes it work.`),
   // records et caps (carrière, saison, sélection)
-  T('career_goal_mark', 'milestone', 6, (c) => c.career.goal.reached && c.career.goal.reached >= 25, (c) => `He has just reached ${c.career.goal.reached} career goals for his clubs (${c.career.goals} now): ask what this number means to him and which of those goals he remembers most.`),
-  T('career_goal_near', 'milestone', 4, (c) => c.career.goal.near && c.career.goal.near >= 50, (c) => `He is ${c.career.goal.toNext} goal(s) away from ${c.career.goal.near} career club goals (${c.career.goals} now): ask whether he thinks about the mark or blocks it out.`),
-  T('career_apps_mark', 'milestone', 5, (c) => c.career.app.reached && c.career.app.reached >= 100, (c) => `This was around his ${c.career.app.reached}th club appearance (${c.career.apps} in total): ask him to look back on the road from his first match to this one.`),
+  T('career_goal_mark', 'milestone', 6, (c) => c.career.goal.reached && c.career.goal.reached >= 25, (c) => `He has just reached ${c.career.goal.reached} career goals (${c.career.goalsText} now): ask what this number means to him and which of those goals he remembers most.`),
+  T('career_goal_near', 'milestone', 4, (c) => c.career.goal.near && c.career.goal.near >= 50, (c) => `He is ${c.career.goal.toNext} goal(s) away from ${c.career.goal.near} career goals (${c.career.goalsText} now): ask whether he thinks about the mark or blocks it out.`),
+  T('career_apps_mark', 'milestone', 5, (c) => c.career.app.reached && c.career.app.reached >= 100, (c) => `This was around his ${c.career.app.reached}th career appearance (${c.career.appsText} in total): ask him to look back on the road from his first match to this one.`),
   T('career_assists_mark', 'milestone', 4, (c) => c.career.assist.reached, (c) => `He has passed ${c.career.assist.reached} career assists: ask whether he gets as much joy from an assist as from a goal.`),
   T('first_goal', 'milestone', 6, (c) => c.career.goal.reached === 1, () => 'He has just scored his very first professional goal: ask him to describe it and who he called first.'),
   T('season_goal_mark', 'milestone', 4, (c) => c.season.goal.reached, (c) => `He has reached ${c.season.goal.reached} goals this season: ask what target he set himself in the summer and whether he is ahead of it.`),
@@ -221,7 +230,7 @@ const PERSONAL_TOPICS = [
   // le métier
   P('rituals', 'craft', 2, ALL, () => true, () => 'Ask about his match-day routine and any superstition he has never told anyone.'),
   P('toughest_opponent', 'craft', 2, ['podcast', 'tv_show', 'club_channel'], () => true, () => 'Ask who is the toughest opponent he has ever faced, and what made that player so hard to play against.'),
-  P('favourite_goal', 'craft', 2, ['tv_show', 'club_channel', 'podcast'], (c) => c.career.goals >= 5, (c) => `Of his ${c.career.goals} career goals, ask which one is his favourite and which one people always remind him of.`),
+  P('favourite_goal', 'craft', 2, ['tv_show', 'club_channel', 'podcast'], (c) => c.career.goals >= 5, (c) => `Of his ${c.career.goalsText} career goals, ask which one is his favourite and which one people always remind him of.`),
   P('training_secret', 'craft', 2, ['tv_show', 'club_channel', 'documentary'], () => true, () => 'Ask what he does in training or after training that nobody sees: extra finishing, gym, video, recovery.'),
   P('body_care', 'craft', 1, ['magazine_cover', 'podcast', 'documentary'], () => true, () => 'Ask about sleep, diet and recovery: what changed in how he looks after his body since he turned professional.'),
   P('tactics_role', 'craft', 2, ['tv_show', 'club_channel'], (c) => c.coach, (c) => `Ask how ${c.coach} uses him tactically and which position he would choose for himself if he could.`),
@@ -235,7 +244,7 @@ const PERSONAL_TOPICS = [
   P('mental_health', 'mind', 2, ['podcast', 'documentary'], () => true, () => 'Ask, gently, whether footballers talk enough about mental health, and how he looks after his.'),
   P('fame', 'mind', 2, ['magazine_cover', 'podcast'], () => true, () => 'Ask how fame changed his everyday life: going to the supermarket, eating out, his old friends.'),
   // la carrière, les rêves
-  P('career_number', 'career', 5, ['tv_show', 'club_channel', 'documentary', 'podcast'], (c) => c.career.goal.reached && c.career.goal.reached >= 50, (c) => `He has just reached ${c.career.goal.reached} career goals: ask him to look back on that number and the people who helped him get there.`),
+  P('career_number', 'career', 5, ['tv_show', 'club_channel', 'documentary', 'podcast'], (c) => c.career.goal.reached && c.career.goal.reached >= 50, (c) => `He has just reached ${c.career.goal.reached} career goals (${c.career.goalsText} now): ask him to look back on that number and the people who helped him get there.`),
   P('career_near', 'career', 4, ['tv_show', 'club_channel', 'podcast'], (c) => c.career.goal.near && c.career.goal.near >= 100, (c) => `He is ${c.career.goal.toNext} goal(s) from ${c.career.goal.near}: ask whether he dreams about how that goal will be.`),
   P('trophy_dream', 'career', 3, ALL, () => true, () => 'Ask which trophy he dreams of lifting more than any other, and why that one.'),
   P('ballon_dor', 'career', 2, ['tv_show', 'magazine_cover', 'podcast'], (c) => c.season.goals >= 15 || c.race.leader, () => 'Ask whether individual awards like the Ballon d\'Or are in his head, or whether he only thinks about the team.'),
